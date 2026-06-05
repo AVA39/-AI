@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans JP", "-apple-system", "BlinkMacSystemFont", "Helvetica Neue", sans-serif;
+  --font-display: "Outfit", "Noto Sans JP", sans-serif;
+  
+  --color-navy-50: #f4f6fa;
+  --color-navy-100: #e5ebf4;
+  --color-navy-200: #ccd8e9;
+  --color-navy-500: #1e3a8a;
+  --color-navy-800: #0f172a;
+  --color-navy-900: #0f1e36;
+  
+  --color-orange-50: #fffcf8;
+  --color-orange-100: #fff1e0;
+  --color-orange-500: #f97316;
+  --color-orange-600: #ea580c;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f7fafc;
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Rounded inputs and custom styles */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.02); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+

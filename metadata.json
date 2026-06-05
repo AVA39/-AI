@@ -1,0 +1,6 @@
+{
+  "name": "家計防衛診断AI",
+  "description": "一般家庭向けの固定費簡易診断および家計可処分所得改善シミュレーションツールです。家計防衛FPオジーによる売り込みなしの相談につながる信頼性の高い親しみやすいデザイン。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
