@@ -9,8 +9,10 @@ import { DiagnosisInput, DiagnosisResult, SavingsDetail } from './src/types.js';
 
 dotenv.config();
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_FILE = path.resolve(__dirname, 'data', 'db.json');
+const resolvedDir = typeof __dirname !== 'undefined'
+  ? __dirname
+  : path.dirname(fileURLToPath(import.meta.url));
+const DB_FILE = path.resolve(resolvedDir, 'data', 'db.json');
 
 // Ensure data directory and DB file exist
 function initializeDB() {
@@ -521,9 +523,9 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     // Serving built production static assets
-    app.use(express.static(path.resolve(__dirname, 'dist')));
+    app.use(express.static(path.resolve(resolvedDir, 'dist')));
     app.get('*', (req, res) => {
-      res.sendFile(path.resolve(__dirname, 'dist/index.html'));
+      res.sendFile(path.resolve(resolvedDir, 'dist/index.html'));
     });
   }
 
